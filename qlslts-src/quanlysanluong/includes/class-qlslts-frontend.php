@@ -48,6 +48,18 @@ class QLSLTS_Frontend {
     private function redirect_missing_gsl_notice($so_dang_ky, $form_type = '') {
         $ref = wp_get_referer();
         if ( ! $ref ) $ref = home_url('/');
+        if ( function_exists('qlslts_add_form_guard_log') ) {
+            qlslts_add_form_guard_log(
+                $form_type,
+                $so_dang_ky,
+                'Tàu này chưa bốc dỡ sản lượng',
+                array(
+                    'rule'        => 'gsl_missing_within_48h',
+                    'request_uri' => isset($_SERVER['REQUEST_URI']) ? wp_unslash($_SERVER['REQUEST_URI']) : '',
+                    'referrer'    => $ref,
+                )
+            );
+        }
         $url = add_query_arg(array(
             'qlslts_gsl48h' => 'missing',
             'so_dk'         => qlslts_normalize_registration($so_dang_ky),

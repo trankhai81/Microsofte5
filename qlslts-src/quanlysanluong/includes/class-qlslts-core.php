@@ -1049,6 +1049,48 @@ if ( ! function_exists('qlslts_has_recent_gsl_by_registration') ) {
     }
 }
 
+if ( ! function_exists('qlslts_add_form_guard_log') ) {
+    /**
+     * Ghi log từ chối lập hồ sơ do thiếu GSL trong 48h.
+     */
+    function qlslts_add_form_guard_log( $form_type, $so_dang_ky, $reason, $context = array() ) {
+        $option_key = 'qlslts_form_guard_logs';
+        $logs = get_option($option_key, array());
+        if ( ! is_array($logs) ) $logs = array();
+
+        $user = wp_get_current_user();
+        $entry = array(
+            'time'         => current_time('mysql'),
+            'user_id'      => get_current_user_id(),
+            'user_login'   => $user && $user->exists() ? (string) $user->user_login : '',
+            'display_name' => $user && $user->exists() ? (string) $user->display_name : '',
+            'form_type'    => sanitize_key((string) $form_type),
+            'so_dang_ky'   => qlslts_normalize_registration($so_dang_ky),
+            'reason'       => sanitize_text_field((string) $reason),
+            'context'      => is_array($context) ? array_map('sanitize_text_field', $context) : array(),
+            'ip'           => isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field((string) $_SERVER['REMOTE_ADDR']) : '',
+        );
+
+        array_unshift($logs, $entry);
+        if ( count($logs) > 500 ) {
+            $logs = array_slice($logs, 0, 500);
+        }
+        update_option($option_key, $logs, false);
+    }
+}
+
+if ( ! function_exists('qlslts_get_form_guard_logs') ) {
+    /**
+     * Lấy danh sách log từ chối gần nhất.
+     */
+    function qlslts_get_form_guard_logs( $limit = 200 ) {
+        $logs = get_option('qlslts_form_guard_logs', array());
+        if ( ! is_array($logs) ) return array();
+        $limit = max(1, (int) $limit);
+        return array_slice($logs, 0, $limit);
+    }
+}
+
 // =============================================================================
 // FIX #4: KHÔNG CÒN HOOK admin_init GÁN QUYỀN Ở ĐÂY NỮA
 // Logic gán quyền đã được chuyển toàn bộ vào check_version_and_upgrade()

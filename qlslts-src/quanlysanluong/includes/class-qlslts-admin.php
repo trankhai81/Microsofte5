@@ -678,6 +678,7 @@ class QLSLTS_Admin {
         add_submenu_page('qlslts-main', 'Phiếu giám sát sản lượng',  '📋 Phiếu giám sát sản lượng',  'read', 'edit.php?post_type=phieu_giam_sat');
         add_submenu_page('qlslts-main', 'Biên bản Cập cảng',         '📥 Biên bản Cập cảng',         'read', 'edit.php?post_type=bien_ban_iuu');
         add_submenu_page('qlslts-main', 'Biên bản Rời cảng',         '📤 Biên bản Rời cảng',         'read', 'edit.php?post_type=bien_ban_iuu&loai_bien_ban=roi_cang');
+        add_submenu_page('qlslts-main', 'Log từ chối hồ sơ',         '🧾 Log từ chối hồ sơ',         'read', 'qlslts-form-guard-logs',   array($this, 'render_form_guard_logs_page'));
         add_submenu_page('qlslts-main', 'Nhật ký Cập - Rời',         '⚓ Nhật ký Cập - Rời',         'read', 'qlslts-nhat-ky-tabs',  array($this, 'render_nhat_ky_router'));
         add_submenu_page('qlslts-main', 'Thống kê & Báo cáo',        '📊 Thống kê & Báo cáo',        'read', 'qlslts-reports',       array($this, 'render_reports_router'));
         add_submenu_page('qlslts-main', 'Thực hiện eCDT',            '📡 Thực hiện eCDT',            'read', 'qlslts-ecdt',          array($this, 'render_ecdt_router'));
@@ -966,6 +967,65 @@ class QLSLTS_Admin {
         } else {
             echo '<div class="notice notice-error"><p>Lỗi: Không tìm thấy lớp QLSLTS_eCDT.</p></div>';
         }
+    }
+
+    public function render_form_guard_logs_page() {
+        if ( ! current_user_can('read') ) {
+            wp_die('Bạn không có quyền xem trang này.');
+        }
+
+        $logs = function_exists('qlslts_get_form_guard_logs') ? qlslts_get_form_guard_logs(300) : array();
+        ?>
+        <div class="wrap">
+            <h1>Log từ chối lập hồ sơ (thiếu GSL trong 48h)</h1>
+            <p>Danh sách các lần hệ thống từ chối lập Phiếu/Biên bản vì tàu chưa có Giấy ghi chép sản lượng trong 48 giờ gần nhất.</p>
+            <table class="widefat striped">
+                <thead>
+                    <tr>
+                        <th style="width:160px;">Thời gian</th>
+                        <th style="width:150px;">Người thao tác</th>
+                        <th style="width:130px;">Loại hồ sơ</th>
+                        <th style="width:180px;">Số đăng ký tàu</th>
+                        <th style="width:220px;">Lý do</th>
+                        <th>Ngữ cảnh</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <?php if ( ! empty($logs) ) : ?>
+                    <?php foreach ( $logs as $row ) : ?>
+                        <tr>
+                            <td><?php echo esc_html($row['time'] ?? ''); ?></td>
+                            <td>
+                                <?php echo esc_html($row['display_name'] ?? ''); ?>
+                                <?php if ( ! empty($row['user_login']) ) : ?>
+                                    <div style="color:#666;font-size:12px;">@<?php echo esc_html($row['user_login']); ?></div>
+                                <?php endif; ?>
+                            </td>
+                            <td><?php echo esc_html($row['form_type'] ?? ''); ?></td>
+                            <td><code><?php echo esc_html($row['so_dang_ky'] ?? ''); ?></code></td>
+                            <td><?php echo esc_html($row['reason'] ?? ''); ?></td>
+                            <td>
+                                <?php
+                                $context = isset($row['context']) && is_array($row['context']) ? $row['context'] : array();
+                                if ( ! empty($context) ) {
+                                    foreach ( $context as $k => $v ) {
+                                        echo '<div><strong>' . esc_html($k) . ':</strong> ' . esc_html($v) . '</div>';
+                                    }
+                                }
+                                if ( ! empty($row['ip']) ) {
+                                    echo '<div><strong>ip:</strong> ' . esc_html($row['ip']) . '</div>';
+                                }
+                                ?>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                <?php else : ?>
+                    <tr><td colspan="6">Chưa có log từ chối nào.</td></tr>
+                <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+        <?php
     }
 
     // =========================================================================
