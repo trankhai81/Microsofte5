@@ -1106,6 +1106,21 @@ placeholder="9XXXX" style="width:85px; flex:none; font-weight:bold;" autocomplet
 </div>
 <?php endif; ?>
 
+<div id="qlslts-gsl48h-modal-cap-cang" class="qf-modal-overlay" style="display:none;">
+    <div class="qf-modal-box">
+        <span style="font-size:42px;display:block;margin-bottom:10px;">⚠️</span>
+        <h3>Không thể lập hồ sơ</h3>
+        <p style="color:#666;font-family:-apple-system,'Segoe UI',sans-serif;font-size:12pt;margin-bottom:0;">
+            Tàu này chưa bốc dỡ sản lượng.
+        </p>
+        <div class="qf-modal-actions">
+            <button type="button" id="qlslts-gsl48h-close-cap-cang" class="qf-modal-btn qf-modal-btn--primary">
+                Đã hiểu
+            </button>
+        </div>
+    </div>
+</div>
+
 <script>
 (function(){
     "use strict";
@@ -1401,6 +1416,18 @@ placeholder="9XXXX" style="width:85px; flex:none; font-weight:bold;" autocomplet
         }
     }
 
+    function showGsl48hModal() {
+        var modal = document.getElementById('qlslts-gsl48h-modal-cap-cang');
+        if (modal) modal.style.display = 'flex';
+    }
+    var closeGuardBtn = document.getElementById('qlslts-gsl48h-close-cap-cang');
+    if (closeGuardBtn) {
+        closeGuardBtn.addEventListener('click', function() {
+            var modal = document.getElementById('qlslts-gsl48h-modal-cap-cang');
+            if (modal) modal.style.display = 'none';
+        });
+    }
+
     function lockFormByGsl48h(locked) {
         var btnSave = document.getElementById('btn-save');
         if (!btnSave) return;
@@ -1447,7 +1474,7 @@ placeholder="9XXXX" style="width:85px; flex:none; font-weight:bold;" autocomplet
 
                 if (data.gsl_48h_ok === false) {
                     lockFormByGsl48h(true);
-                    alert('Tàu này chưa bốc dỡ sản lượng');
+                    showGsl48hModal();
                 } else {
                     lockFormByGsl48h(false);
                 }
@@ -1479,7 +1506,7 @@ placeholder="9XXXX" style="width:85px; flex:none; font-weight:bold;" autocomplet
             var vessel = await vesselRes.json();
             if (!vessel || vessel.gsl_48h_ok === false) {
                 lockFormByGsl48h(true);
-                alert('Tàu này chưa bốc dỡ sản lượng');
+                showGsl48hModal();
                 return;
             }
 
@@ -1576,7 +1603,7 @@ parts.pop(); // Xóa đuôi TS
         saveBtn.addEventListener('click', function(e) {
             if (saveBtn.dataset.gsl48hLocked === '1') {
                 e.preventDefault();
-                alert('Tàu này chưa bốc dỡ sản lượng');
+                showGsl48hModal();
                 return false;
             }
         }, true);

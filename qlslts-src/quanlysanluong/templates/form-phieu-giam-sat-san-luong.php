@@ -911,6 +911,18 @@ placeholder="9XXXX" style="width:85px; flex:none;" autocomplete="off">
     </div>
 </div>
 
+<!-- ===================== POPUP: CHẶN DO THIẾU GSL 48H ===================== -->
+<div id="gssl-gsl48h-guard" class="qf-popup">
+    <div class="qf-popup-box">
+        <h3>Không thể lập hồ sơ</h3>
+        <p>Tàu này chưa bốc dỡ sản lượng.</p>
+        <div class="qf-popup-actions">
+            <button type="button" class="qf-popup-btn qf-popup-btn--primary"
+                    id="gssl-gsl48h-close">Đã hiểu</button>
+        </div>
+    </div>
+</div>
+
 <!-- ===================== MODAL: LƯU THÀNH CÔNG ===================== -->
 <?php if ( $just_saved ) : ?>
 <div id="gssl-saved-modal" class="qf-popup is-open">
@@ -1305,6 +1317,19 @@ document.addEventListener('DOMContentLoaded', function() {
  var btnLookup = document.getElementById('qlslts-mobile-lookup');
  var formEl    = document.getElementById('qlslts-phieu-giam-sat');
  var submitBtn = formEl ? formEl.querySelector('button[name="submit_phieu"]') : null;
+ var guardPopup = document.getElementById('gssl-gsl48h-guard');
+ var guardClose = document.getElementById('gssl-gsl48h-close');
+
+ function showGslGuardPopup() {
+ if (!guardPopup) return;
+ guardPopup.classList.add('is-open');
+ }
+
+ if (guardClose && guardPopup) {
+ guardClose.addEventListener('click', function() {
+ guardPopup.classList.remove('is-open');
+ });
+ }
 
  function lockSubmitByGsl48h(isLocked, message) {
  if (!submitBtn) return;
@@ -1329,13 +1354,13 @@ document.addEventListener('DOMContentLoaded', function() {
  var data = await res.json();
  if (!res.ok || !data || !data.ok) {
  lockSubmitByGsl48h(true, 'Tàu này chưa bốc dỡ sản lượng');
- alert('Tàu này chưa bốc dỡ sản lượng');
+ showGslGuardPopup();
  return;
  }
  lockSubmitByGsl48h(false, '');
  } catch (err) {
  lockSubmitByGsl48h(true, 'Tàu này chưa bốc dỡ sản lượng');
- alert('Tàu này chưa bốc dỡ sản lượng');
+ showGslGuardPopup();
  }
  }
 
@@ -1376,7 +1401,7 @@ document.addEventListener('DOMContentLoaded', function() {
  formEl.addEventListener('submit', function(e) {
  if (submitBtn && submitBtn.dataset.gsl48hLocked === '1') {
  e.preventDefault();
- alert('Tàu này chưa bốc dỡ sản lượng');
+ showGslGuardPopup();
  }
  });
  }
