@@ -1303,6 +1303,41 @@ document.addEventListener('DOMContentLoaded', function() {
  var soHieuInp = document.getElementById('so_hieu_input');
  var hiddenSDK = document.getElementById('so_dang_ky');
  var btnLookup = document.getElementById('qlslts-mobile-lookup');
+ var formEl    = document.getElementById('qlslts-phieu-giam-sat');
+ var submitBtn = formEl ? formEl.querySelector('button[name="submit_phieu"]') : null;
+
+ function lockSubmitByGsl48h(isLocked, message) {
+ if (!submitBtn) return;
+ if (isLocked) {
+ submitBtn.disabled = true;
+ submitBtn.dataset.gsl48hLocked = '1';
+ submitBtn.title = message || 'Tàu này chưa bốc dỡ sản lượng';
+ } else {
+ submitBtn.disabled = false;
+ delete submitBtn.dataset.gsl48hLocked;
+ submitBtn.title = '';
+ }
+ }
+
+ async function verifyGsl48h() {
+ if (!hiddenSDK || !hiddenSDK.value) return;
+ try {
+ var url = (qlsltsVars.rest || '').replace(/\/$/, '') + '/gsl-eligibility?so_dk=' + encodeURIComponent(hiddenSDK.value) + '&hours=48';
+ var res = await fetch(url, {
+ headers: { 'X-WP-Nonce': qlsltsVars.nonce }
+ });
+ var data = await res.json();
+ if (!res.ok || !data || !data.ok) {
+ lockSubmitByGsl48h(true, 'Tàu này chưa bốc dỡ sản lượng');
+ alert('Tàu này chưa bốc dỡ sản lượng');
+ return;
+ }
+ lockSubmitByGsl48h(false, '');
+ } catch (err) {
+ lockSubmitByGsl48h(true, 'Tàu này chưa bốc dỡ sản lượng');
+ alert('Tàu này chưa bốc dỡ sản lượng');
+ }
+ }
 
  function updateHiddenSDK() {
  if (!maTinhSel || !soHieuInp || !hiddenSDK) return;
@@ -1326,13 +1361,23 @@ document.addEventListener('DOMContentLoaded', function() {
  if (maTinhSel && soHieuInp) {
  maTinhSel.addEventListener('change', updateHiddenSDK);
  soHieuInp.addEventListener('input', updateHiddenSDK);
- soHieuInp.addEventListener('blur', updateHiddenSDK);
+ soHieuInp.addEventListener('blur', function() { updateHiddenSDK(); verifyGsl48h(); });
  }
 
  // Đảm bảo cập nhật trị ẩn ngay trước khi bấm Tra cứu
  if (btnLookup) {
  btnLookup.addEventListener('click', function() {
  updateHiddenSDK();
+ verifyGsl48h();
+ });
+ }
+
+ if (formEl) {
+ formEl.addEventListener('submit', function(e) {
+ if (submitBtn && submitBtn.dataset.gsl48hLocked === '1') {
+ e.preventDefault();
+ alert('Tàu này chưa bốc dỡ sản lượng');
+ }
  });
  }
 });

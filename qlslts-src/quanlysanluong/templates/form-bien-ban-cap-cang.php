@@ -1401,6 +1401,21 @@ placeholder="9XXXX" style="width:85px; flex:none; font-weight:bold;" autocomplet
         }
     }
 
+    function lockFormByGsl48h(locked) {
+        var btnSave = document.getElementById('btn-save');
+        if (!btnSave) return;
+        if (locked) {
+            btnSave.classList.add('btn-disabled-style');
+            btnSave.style.pointerEvents = 'none';
+            btnSave.dataset.gsl48hLocked = '1';
+            btnSave.title = 'Tàu này chưa bốc dỡ sản lượng';
+        } else {
+            delete btnSave.dataset.gsl48hLocked;
+            btnSave.title = '';
+            checkFormValidity();
+        }
+    }
+
     function fetchVessel(sdk) {
         if (!sdk) return;
         fetch(restBase + '/vessels/' + encodeURIComponent(sdk), {
@@ -1429,6 +1444,13 @@ placeholder="9XXXX" style="width:85px; flex:none; font-weight:bold;" autocomplet
                     var nkBox = document.getElementById('hs_nk');
                     if (nkBox) { nkBox.checked = true; }
                 }
+
+                if (data.gsl_48h_ok === false) {
+                    lockFormByGsl48h(true);
+                    alert('Tàu này chưa bốc dỡ sản lượng');
+                } else {
+                    lockFormByGsl48h(false);
+                }
                 updateShipSignatures();
                 checkFormValidity();
             }
@@ -1453,6 +1475,13 @@ placeholder="9XXXX" style="width:85px; flex:none; font-weight:bold;" autocomplet
             var dValEl  = document.querySelector('input[name="thoi_gian_ngay"]');
             var dVal    = dValEl ? dValEl.value : '';
             if (!soVal) { alert('Vui lòng nhập Số đăng ký!'); return; }
+            var vesselRes = await fetch(restBase + '/vessels/' + encodeURIComponent(soVal), { headers: { 'X-WP-Nonce': restNonce } });
+            var vessel = await vesselRes.json();
+            if (!vessel || vessel.gsl_48h_ok === false) {
+                lockFormByGsl48h(true);
+                alert('Tàu này chưa bốc dỡ sản lượng');
+                return;
+            }
 
             var oldText       = btnFill.innerHTML;
             btnFill.innerHTML = '⏳ Đang lấy...';
@@ -1541,6 +1570,17 @@ parts.pop(); // Xóa đuôi TS
  }
  }
  }
+
+    var saveBtn = document.getElementById('btn-save');
+    if (saveBtn) {
+        saveBtn.addEventListener('click', function(e) {
+            if (saveBtn.dataset.gsl48hLocked === '1') {
+                e.preventDefault();
+                alert('Tàu này chưa bốc dỡ sản lượng');
+                return false;
+            }
+        }, true);
+    }
 
 })();
 </script>

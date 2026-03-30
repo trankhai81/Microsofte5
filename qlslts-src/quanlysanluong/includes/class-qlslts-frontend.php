@@ -37,6 +37,26 @@ class QLSLTS_Frontend {
         return file_exists($path) ? $path : false;
     }
 
+    private function get_form_guard_notice_html($registration) {
+        $sdk = esc_html(qlslts_normalize_registration($registration));
+        return '<div class="qlslts-login-box" style="border-color:#f0ad4e;background:#fff8e5;color:#8a6d3b;">'
+            . '<p><strong>⚠️ Tàu này chưa bốc dỡ sản lượng.</strong></p>'
+            . '<p>Không thể lập hồ sơ cho tàu <strong>' . $sdk . '</strong> vì chưa có Giấy ghi chép sản lượng trong 48 giờ gần nhất.</p>'
+            . '</div>';
+    }
+
+    private function redirect_missing_gsl_notice($so_dang_ky, $form_type = '') {
+        $ref = wp_get_referer();
+        if ( ! $ref ) $ref = home_url('/');
+        $url = add_query_arg(array(
+            'qlslts_gsl48h' => 'missing',
+            'so_dk'         => qlslts_normalize_registration($so_dang_ky),
+            'form'          => sanitize_key($form_type),
+        ), $ref);
+        wp_safe_redirect($url);
+        exit;
+    }
+
     /**
      * FIX #3: Tách logic lọc thành viên IUU ra hàm riêng với static cache.
      * Bản gốc gọi get_users(number=-1) trùng lặp trong cả 2 shortcode biên bản.
@@ -308,6 +328,10 @@ class QLSLTS_Frontend {
             return '<p class="gssl-error">❌ Bạn không thuộc Cảng cá nên không được sử dụng Phiếu giám sát.</p>';
         }
 
+        if ( isset($_GET['qlslts_gsl48h']) && $_GET['qlslts_gsl48h'] === 'missing' && ( ($_GET['form'] ?? '') === 'phieu_giam_sat' ) ) {
+            return $this->get_form_guard_notice_html($_GET['so_dk'] ?? '');
+        }
+
         $user           = wp_get_current_user();
         $gs_name        = $user && $user->exists() ? $user->display_name : '';
         $user_port_id   = get_user_meta($user->ID, 'cang_ca_id', true);
@@ -335,6 +359,10 @@ class QLSLTS_Frontend {
         }
         if ( ! function_exists('qlslts_user_can_access_form') || ! qlslts_user_can_access_form('bien_ban') ) {
             return '<p class="gssl-error">❌ Bạn không được phân vào Tổ IUU.</p>';
+        }
+
+        if ( isset($_GET['qlslts_gsl48h']) && $_GET['qlslts_gsl48h'] === 'missing' && ( ($_GET['form'] ?? '') === 'bien_ban_cap_cang' ) ) {
+            return $this->get_form_guard_notice_html($_GET['so_dk'] ?? '');
         }
 
         $user           = wp_get_current_user();
@@ -367,6 +395,10 @@ class QLSLTS_Frontend {
         }
         if ( ! function_exists('qlslts_user_can_access_form') || ! qlslts_user_can_access_form('bien_ban') ) {
             return '<p class="gssl-error">❌ Bạn không được phân quyền sử dụng Biên bản rời cảng.</p>';
+        }
+
+        if ( isset($_GET['qlslts_gsl48h']) && $_GET['qlslts_gsl48h'] === 'missing' && ( ($_GET['form'] ?? '') === 'bien_ban_roi_cang' ) ) {
+            return $this->get_form_guard_notice_html($_GET['so_dk'] ?? '');
         }
 
         $user           = wp_get_current_user();
@@ -498,6 +530,9 @@ class QLSLTS_Frontend {
         if ( ! $user_port_id ) return;
 
         $so_dang_ky = sanitize_text_field($_POST['so_dang_ky'] ?? '');
+        if ( ! qlslts_has_recent_gsl_by_registration($so_dang_ky, 48) ) {
+            $this->redirect_missing_gsl_notice($so_dang_ky, 'phieu_giam_sat');
+        }
         $post_id    = wp_insert_post(array(
             'post_title'  => 'Phiếu GS tàu ' . $so_dang_ky . ' - ' . date('d-m-Y'),
             'post_status' => 'publish',
@@ -574,6 +609,9 @@ class QLSLTS_Frontend {
         $cv_2           = sanitize_text_field($_POST['chuc_vu_don_vi_2'] ?? '');
         $ten_tau        = sanitize_text_field($_POST['ten_tau']          ?? '');
         $so_dang_ky     = sanitize_text_field($_POST['so_dang_ky']       ?? '');
+        if ( ! qlslts_has_recent_gsl_by_registration($so_dang_ky, 48) ) {
+            $this->redirect_missing_gsl_notice($so_dang_ky, 'bien_ban_cap_cang');
+        }
         $nghe_khai_thac = sanitize_text_field($_POST['nghe_khai_thac']   ?? '');
         $chu_tau        = sanitize_text_field($_POST['chu_tau']          ?? '');
         $dia_chi_chu    = sanitize_text_field($_POST['dia_chi_chu_tau']  ?? '');
@@ -661,6 +699,9 @@ class QLSLTS_Frontend {
         $ngay            = sanitize_text_field($_POST['thoi_gian_ngay']    ?? current_time('Y-m-d'));
         $don_vi_kiem_tra = sanitize_text_field($_POST['don_vi_kiem_tra']   ?? '');
         $so_dang_ky      = sanitize_text_field($_POST['so_dang_ky']        ?? '');
+        if ( ! qlslts_has_recent_gsl_by_registration($so_dang_ky, 48) ) {
+            $this->redirect_missing_gsl_notice($so_dang_ky, 'bien_ban_roi_cang');
+        }
         $ten_tau         = sanitize_text_field($_POST['ten_tau']           ?? '');
         $ho_ten_chu_tau        = sanitize_text_field($_POST['ho_ten_chu_tau']        ?? '');
         $dia_chi_chu_tau       = sanitize_text_field($_POST['dia_chi_chu_tau']       ?? '');

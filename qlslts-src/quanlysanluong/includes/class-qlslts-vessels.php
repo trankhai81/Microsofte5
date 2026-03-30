@@ -826,6 +826,9 @@ class QLSLTS_Vessels {
         $row   = $wpdb->get_row($wpdb->prepare(
             "SELECT * FROM {$table} WHERE UPPER(REPLACE(so_dang_ky,' ','')) = %s LIMIT 1", $sdk
         ), ARRAY_A);
+        if ( ! empty($row) && function_exists('qlslts_has_recent_gsl_by_registration') ) {
+            $row['gsl_48h_ok'] = qlslts_has_recent_gsl_by_registration($sdk, 48) ? true : false;
+        }
         return new WP_REST_Response($row ?: array(), 200);
     }
 

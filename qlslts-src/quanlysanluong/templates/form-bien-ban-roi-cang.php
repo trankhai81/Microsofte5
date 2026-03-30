@@ -1149,6 +1149,20 @@ if ( isset($_GET['roi_cang_saved']) && $_GET['roi_cang_saved'] == '1' && isset($
 <script>
 jQuery(document).ready(function($) {
 
+ var isGsl48hLocked = false;
+
+ function lockSaveByGsl48h(locked) {
+ var btn = $('#btn-save');
+ isGsl48hLocked = !!locked;
+ if (isGsl48hLocked) {
+ btn.addClass('btn-disabled-style').css({ pointerEvents: 'none', background: '#aaa' });
+ btn.attr('title', 'Tàu này chưa bốc dỡ sản lượng');
+ } else {
+ btn.removeClass('btn-disabled-style').css({ pointerEvents: '', background: '' });
+ btn.attr('title', '');
+ }
+ }
+
  /* =================================================================
 TỰ ĐỘNG XỬ LÝ SỐ ĐĂNG KÝ VÀ TRA CỨU KHI BLUR
 ================================================================= */
@@ -1295,6 +1309,12 @@ return;
                         else if (n.includes('rê'))   $('input[name="nghe_luoi_re"]').prop('checked', true);
                         else                         $('input[name="nghe_khac"]').prop('checked', true);
                     }
+                    if (res.gsl_48h_ok === false) {
+                        lockSaveByGsl48h(true);
+                        alert('Tàu này chưa bốc dỡ sản lượng');
+                    } else {
+                        lockSaveByGsl48h(false);
+                    }
                     checkConditionAndSetConclusion();
                 } else {
                     $('#vessel-info')
@@ -1315,6 +1335,11 @@ return;
        VALIDATION KHI BẤM LƯU (GIỮ NGUYÊN)
        ================================================================= */
     $('#btn-save').click(function(e) {
+        if (isGsl48hLocked) {
+            e.preventDefault();
+            alert('Tàu này chưa bốc dỡ sản lượng');
+            return false;
+        }
         var errors = [];
         var ids    = ['ten_cang_ca','dia_chi_cang_ca','thoi_gian_gio','thoi_gian_phut',
                       'thoi_gian_ngay','don_vi_kiem_tra','nguoi_kiem_tra_1','chuc_vu_1',
@@ -1370,5 +1395,6 @@ return;
        ================================================================= */
     updateOwnerCaptainSignOptions();
     checkConditionAndSetConclusion();
+    lockSaveByGsl48h(false);
 });
 </script>

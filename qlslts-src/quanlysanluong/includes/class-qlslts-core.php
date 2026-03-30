@@ -994,6 +994,61 @@ if ( ! function_exists('qlslts_build_user_unit_label') ) {
     }
 }
 
+if ( ! function_exists('qlslts_normalize_registration') ) {
+    function qlslts_normalize_registration( $so_dang_ky ) {
+        $sdk = strtoupper( sanitize_text_field( (string) $so_dang_ky ) );
+        $sdk = preg_replace('/\s+/', '', $sdk);
+        return $sdk;
+    }
+}
+
+if ( ! function_exists('qlslts_has_recent_gsl_by_registration') ) {
+    /**
+     * Kiểm tra tàu đã có Giấy ghi chép sản lượng trong N giờ gần nhất hay chưa.
+     */
+    function qlslts_has_recent_gsl_by_registration( $so_dang_ky, $hours = 48 ) {
+        $sdk = qlslts_normalize_registration( $so_dang_ky );
+        if ( $sdk === '' ) return false;
+
+        $hours = max(1, (int) $hours);
+        $from_ts = current_time('timestamp') - ( $hours * HOUR_IN_SECONDS );
+        $from_date = date('Y-m-d H:i:s', $from_ts);
+
+        $query = new WP_Query(array(
+            'post_type'      => 'giay_san_luong',
+            'post_status'    => 'publish',
+            'posts_per_page' => 1,
+            'no_found_rows'  => true,
+            'orderby'        => 'date',
+            'order'          => 'DESC',
+            'date_query'     => array(
+                array(
+                    'after'     => $from_date,
+                    'inclusive' => true,
+                    'column'    => 'post_date',
+                ),
+            ),
+            'meta_query'     => array(
+                'relation' => 'OR',
+                array(
+                    'key'     => 'so_dang_ky',
+                    'value'   => $sdk,
+                    'compare' => '=',
+                ),
+                array(
+                    'key'     => 'so_hieu_1',
+                    'value'   => $sdk,
+                    'compare' => '=',
+                ),
+            ),
+        ));
+
+        $found = $query->have_posts();
+        wp_reset_postdata();
+        return $found;
+    }
+}
+
 // =============================================================================
 // FIX #4: KHÔNG CÒN HOOK admin_init GÁN QUYỀN Ở ĐÂY NỮA
 // Logic gán quyền đã được chuyển toàn bộ vào check_version_and_upgrade()
