@@ -1,0 +1,834 @@
+/**
+ * qlslts-forms-shared.css
+ * CSS dùng chung cho 4 form nhập liệu:
+ *   - Phiếu giám sát sản lượng      (.qlslts-form)
+ *   - Giấy ghi chép sản lượng       (.qlslts-form)
+ *   - Biên bản Cập cảng (Mẫu 03)   (.qlslts-form)
+ *   - Biên bản Rời cảng (Mẫu 04)   (.qlslts-form)
+ *
+ * Phong cách: Giấy hành chính A4 — chuẩn văn bản nhà nước
+ * Màu chủ đạo: Navy #1a3a5c
+ */
+
+/* =====================================================================
+   CSS VARIABLES
+   ===================================================================== */
+.qlslts-form {
+    --navy:        #1a3a5c;
+    --navy-light:  #2a5280;
+    --navy-pale:   #eef3f8;
+    --navy-border: #c5d4e3;
+    --accent:      #c0392b;   /* đỏ — dùng cho * bắt buộc, cảnh báo */
+    --gold:        #b8860b;   /* vàng — dùng cho đường kẻ tiêu đề */
+    --text:        #1a1a1a;
+    --text-light:  #555;
+    --border:      #888;
+    --border-dot:  #aaa;
+    --bg:          #ffffff;
+    --bg-section:  #f8fafc;
+    --shadow:      0 2px 12px rgba(26,58,92,0.10);
+    --radius:      3px;
+    --font-main:   "Times New Roman", Times, serif;
+    --font-ui:     -apple-system, "Segoe UI", sans-serif;
+}
+
+/* =====================================================================
+   RESET TRONG PHẠM VI FORM
+   ===================================================================== */
+.qlslts-form,
+.qlslts-form * {
+    box-sizing: border-box;
+    color: var(--text);
+}
+
+.qlslts-form {
+    max-width: 900px;
+    margin: 0 auto 40px;
+    background: var(--bg);
+    font-family: var(--font-main);
+    font-size: 14pt;
+    line-height: 1.6;
+    border: 1px solid var(--navy-border);
+    border-top: 4px solid var(--navy);
+    box-shadow: var(--shadow);
+    padding: 32px 40px 40px;
+}
+
+/* =====================================================================
+   HEADER — QUỐC HIỆU, TIÊU NGỮ, TÊN ĐƠN VỊ
+   ===================================================================== */
+.qlslts-form .qf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    gap: 20px;
+}
+
+.qlslts-form .qf-header-left {
+    text-align: center;
+    flex: 1;
+}
+
+.qlslts-form .qf-header-right {
+    text-align: center;
+    flex: 1;
+}
+
+.qlslts-form .qf-org-name {
+    font-size: 12pt;
+    font-weight: normal;
+    letter-spacing: 0.3px;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.qlslts-form .qf-unit-name {
+    font-size: 13pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--navy);
+    display: inline-block;
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 1px;
+    margin-top: 2px;
+}
+
+.qlslts-form .qf-quoc-hieu {
+    font-size: 12pt;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.qlslts-form .qf-tieu-ngu {
+    font-size: 13pt;
+    font-weight: bold;
+    display: inline-block;
+    border-bottom: 2px solid var(--text);
+    padding-bottom: 1px;
+    margin-top: 2px;
+}
+
+.qlslts-form .qf-mau-so {
+    font-style: italic;
+    font-size: 11pt;
+    color: var(--text-light);
+    text-align: right;
+    margin-bottom: 4px;
+}
+
+/* =====================================================================
+   TIÊU ĐỀ FORM
+   ===================================================================== */
+.qlslts-form .qf-title-wrap {
+    text-align: center;
+    margin: 20px 0 6px;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid var(--navy-border);
+}
+
+.qlslts-form .qf-title {
+    font-size: 16pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+    margin: 0 0 6px;
+    line-height: 1.3;
+}
+
+.qlslts-form .qf-subtitle {
+    font-size: 12pt;
+    font-weight: normal;
+    color: var(--text-light);
+    margin: 0;
+}
+
+.qlslts-form .qf-so-bb {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13pt;
+    margin-top: 8px;
+    justify-content: center;
+}
+
+.qlslts-form .qf-so-bb input {
+    width: 100px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* =====================================================================
+   PHẦN / MỤC — SECTION
+   ===================================================================== */
+.qlslts-form .qf-section {
+    margin-top: 18px;
+}
+
+.qlslts-form .qf-section-title {
+    font-size: 13pt;
+    font-weight: bold;
+    color: var(--navy);
+    padding: 6px 12px;
+    background: var(--navy-pale);
+    border-left: 4px solid var(--navy);
+    margin: 0 0 12px;
+    line-height: 1.4;
+}
+
+/* =====================================================================
+   HÀNG NHẬP LIỆU (ROW)
+   ===================================================================== */
+.qlslts-form .qf-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin-bottom: 10px;
+}
+
+.qlslts-form .qf-row.qf-row--time {
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+.qlslts-form .qf-label {
+    white-space: nowrap;
+    font-size: 13pt;
+    color: var(--text);
+    min-width: 0;
+    flex-shrink: 0;
+}
+
+.qlslts-form .qf-label--bold {
+    font-weight: bold;
+}
+
+.qlslts-form .qf-label--required::after {
+    content: ' *';
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* =====================================================================
+   INPUT / SELECT — PHONG CÁCH ĐƯỜNG KẺ DẤU CHẤM
+   ===================================================================== */
+.qlslts-form .qf-inp {
+    border: none;
+    border-bottom: 1.5px dotted var(--border-dot);
+    background: transparent;
+    font-family: var(--font-main);
+    font-size: 13pt;
+    font-weight: bold;
+    color: var(--navy);
+    padding: 2px 4px;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.2s, background 0.2s;
+    border-radius: 0;
+    min-width: 60px;
+}
+
+.qlslts-form .qf-inp:focus {
+    border-bottom: 2px solid var(--navy);
+    background: #f0f5fb;
+}
+
+.qlslts-form .qf-inp::placeholder {
+    color: #bbb;
+    font-style: italic;
+    font-weight: normal;
+    font-size: 11pt;
+}
+
+.qlslts-form .qf-inp--sm  { width: 50px;  }
+.qlslts-form .qf-inp--md  { width: 120px; }
+.qlslts-form .qf-inp--lg  { width: 200px; }
+.qlslts-form .qf-inp--full { width: 100%; flex: 1; }
+
+.qlslts-form .qf-inp--center { text-align: center; }
+.qlslts-form .qf-inp--upper  { text-transform: uppercase; }
+
+/* Input readonly — đã được điền tự động */
+.qlslts-form .qf-inp[readonly],
+.qlslts-form .qf-inp[disabled] {
+    border-bottom-style: dashed;
+    color: var(--text-light);
+    font-weight: normal;
+    cursor: default;
+    background: transparent;
+}
+
+/* Trạng thái lỗi */
+.qlslts-form .qf-inp--error {
+    border-bottom: 2px solid var(--accent) !important;
+    background: #fff5f5 !important;
+}
+
+/* Select dạng gạch chân */
+.qlslts-form .qf-sel {
+    border: none;
+    border-bottom: 1.5px dotted var(--border-dot);
+    background: transparent;
+    font-family: var(--font-main);
+    font-size: 13pt;
+    font-weight: bold;
+    color: var(--navy);
+    padding: 2px 20px 2px 4px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231a3a5c' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 2px center;
+    border-radius: 0;
+    transition: border-color 0.2s;
+    width: 100%;
+}
+
+.qlslts-form .qf-sel:focus {
+    border-bottom: 2px solid var(--navy);
+    background-color: #f0f5fb;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231a3a5c' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 2px center;
+}
+
+/* Checkbox kiểu x */
+.qlslts-form input[type="checkbox"].qf-chk {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--border);
+    display: inline-block;
+    vertical-align: middle;
+    position: relative;
+    cursor: pointer;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+.qlslts-form input[type="checkbox"].qf-chk:checked::after {
+    content: '✕';
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--navy);
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* =====================================================================
+   NHÓM INPUT CÓ NÚT TRA CỨU
+   ===================================================================== */
+.qlslts-form .qf-input-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.qlslts-form .qf-input-group .qf-inp {
+    flex: 1;
+}
+
+.qlslts-form .qf-btn-lookup {
+    flex-shrink: 0;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 4px 10px;
+    font-size: 11pt;
+    font-family: var(--font-ui);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.qlslts-form .qf-btn-lookup:hover { background: var(--navy-light); }
+
+.qlslts-form .qf-btn-secondary {
+    flex-shrink: 0;
+    background: #27ae60;
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 4px 10px;
+    font-size: 11pt;
+    font-family: var(--font-ui);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.qlslts-form .qf-btn-secondary:hover { background: #1e8449; }
+
+/* Thông tin tàu autocomplete sau khi tra cứu */
+.qlslts-form .qf-vessel-info {
+    display: none;
+    background: #f0faf5;
+    border: 1px solid #b7eb8f;
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    font-size: 11pt;
+    font-family: var(--font-ui);
+    color: #135200;
+    margin-top: 6px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.qlslts-form .qf-vessel-info.is-visible { display: flex; }
+
+/* =====================================================================
+   BẢNG DỮ LIỆU
+   ===================================================================== */
+.qlslts-form .qf-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 12px;
+}
+
+.qlslts-form .qf-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+    font-size: 12.5pt;
+}
+
+.qlslts-form .qf-table th {
+    background: var(--navy);
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+    padding: 8px 10px;
+    border: 1px solid var(--navy-light);
+    font-size: 11.5pt;
+    white-space: nowrap;
+}
+
+.qlslts-form .qf-table td {
+    border: 1px solid #ccc;
+    padding: 6px 8px;
+    vertical-align: middle;
+    background: #fff;
+}
+
+.qlslts-form .qf-table tbody tr:nth-child(even) td {
+    background: #f9fbfc;
+}
+
+.qlslts-form .qf-table tbody tr:hover td {
+    background: #eef3f8;
+}
+
+.qlslts-form .qf-table tfoot td {
+    background: var(--navy-pale);
+    font-weight: bold;
+    border: 1px solid var(--navy-border);
+}
+
+.qlslts-form .qf-table .qf-inp {
+    width: 100%;
+    font-size: 12pt;
+}
+
+/* Cột số thứ tự */
+.qlslts-form .qf-table .col-stt {
+    width: 40px;
+    text-align: center;
+    color: var(--text-light);
+}
+
+/* =====================================================================
+   BẢNG THÔNG TIN ĐÔI (2 cột nội dung)
+   ===================================================================== */
+.qlslts-form .qf-info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+    font-size: 13pt;
+}
+
+.qlslts-form .qf-info-table td {
+    border: none;
+    padding: 4px 6px 6px 0;
+    vertical-align: baseline;
+}
+
+/* =====================================================================
+   KẾT LUẬN VÀ SELECT KẾT LUẬN
+   ===================================================================== */
+.qlslts-form .qf-conclusion {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 8px;
+    font-size: 13pt;
+}
+
+.qlslts-form .qf-conclusion .qf-sel {
+    flex: 1;
+}
+
+/* =====================================================================
+   KHU VỰC CHỮ KÝ
+   ===================================================================== */
+.qlslts-form .qf-sign-area {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+    border-top: 1px solid var(--navy-border);
+    padding-top: 20px;
+}
+
+.qlslts-form .qf-sign-box {
+    flex: 1;
+    text-align: center;
+}
+
+.qlslts-form .qf-sign-title {
+    font-weight: bold;
+    font-size: 12.5pt;
+    text-transform: uppercase;
+    color: var(--navy);
+}
+
+.qlslts-form .qf-sign-subtitle {
+    font-style: italic;
+    font-size: 11pt;
+    color: var(--text-light);
+    margin-bottom: 50px;
+    display: block;
+}
+
+.qlslts-form .qf-sign-name {
+    border: none;
+    border-bottom: 1.5px dotted var(--border-dot);
+    background: transparent;
+    font-family: var(--font-main);
+    font-size: 13pt;
+    font-weight: bold;
+    color: var(--navy);
+    text-align: center;
+    width: 80%;
+    padding: 2px 4px;
+    outline: none;
+    text-transform: uppercase;
+}
+
+.qlslts-form .qf-sign-name:focus {
+    border-bottom: 2px solid var(--navy);
+    background: #f0f5fb;
+}
+
+/* =====================================================================
+   NÚT HÀNH ĐỘNG
+   ===================================================================== */
+.qlslts-form .qf-actions {
+    margin-top: 24px;
+    text-align: center;
+    border-top: 1px solid var(--navy-border);
+    padding-top: 20px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.qlslts-form .qf-btn-save {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 12px 40px;
+    font-size: 14pt;
+    font-family: var(--font-ui);
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(26,58,92,0.3);
+    text-transform: uppercase;
+    min-width: 200px;
+}
+
+.qlslts-form .qf-btn-save:hover {
+    background: var(--navy-light);
+    box-shadow: 0 4px 16px rgba(26,58,92,0.4);
+    transform: translateY(-1px);
+}
+
+.qlslts-form .qf-btn-save:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 4px rgba(26,58,92,0.3);
+}
+
+.qlslts-form .qf-btn-save:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =====================================================================
+   THÔNG BÁO LỖI VALIDATION
+   ===================================================================== */
+.qlslts-form .qf-error-banner {
+    background: #fff5f5;
+    border: 1.5px solid var(--accent);
+    border-left: 5px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    color: var(--accent);
+    font-family: var(--font-ui);
+    font-size: 12pt;
+    font-weight: bold;
+    display: none;
+}
+
+.qlslts-form .qf-error-banner.is-visible { display: block; }
+
+.qlslts-form .qf-field-error {
+    display: block;
+    font-size: 10pt;
+    color: var(--accent);
+    font-family: var(--font-ui);
+    font-weight: bold;
+    margin-top: 2px;
+    font-style: italic;
+}
+
+/* =====================================================================
+   MODAL THÀNH CÔNG — DÙNG CHUNG
+   ===================================================================== */
+.qlslts-form-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,58,92,0.75);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.qlslts-form-modal.is-open { display: flex; }
+
+.qlslts-form-modal__box {
+    background: #fff;
+    border-radius: 6px;
+    border-top: 5px solid var(--navy, #1a3a5c);
+    padding: 32px 28px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    animation: qf-modal-in 0.25s ease;
+}
+
+@keyframes qf-modal-in {
+    from { opacity: 0; transform: scale(0.93) translateY(-10px); }
+    to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+.qlslts-form-modal__icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.qlslts-form-modal__title {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18pt;
+    font-weight: bold;
+    color: var(--navy, #1a3a5c);
+    margin: 0 0 8px;
+}
+
+.qlslts-form-modal__desc {
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    font-size: 12pt;
+    color: #555;
+    margin: 0 0 20px;
+}
+
+.qlslts-form-modal__actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.qlslts-form-modal__btn {
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-size: 12pt;
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+    border: none;
+}
+
+.qlslts-form-modal__btn--primary {
+    background: var(--navy, #1a3a5c);
+    color: #fff;
+}
+
+.qlslts-form-modal__btn--primary:hover { background: #2a5280; color: #fff; }
+
+.qlslts-form-modal__btn--secondary {
+    background: #f0f0f1;
+    color: #444;
+    border: 1px solid #ccc;
+}
+
+.qlslts-form-modal__btn--secondary:hover { background: #ddd; }
+
+/* =====================================================================
+   LOADING SPINNER nhỏ (dùng trong nút tra cứu)
+   ===================================================================== */
+.qf-spinner {
+    display: none;
+    width: 14px; height: 14px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: qf-spin 0.7s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes qf-spin { to { transform: rotate(360deg); } }
+
+/* =====================================================================
+   RESPONSIVE — MOBILE
+   ===================================================================== */
+@media screen and (max-width: 680px) {
+    .qlslts-form {
+        padding: 20px 16px 28px;
+        border-top-width: 3px;
+    }
+
+    .qlslts-form .qf-header {
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .qlslts-form .qf-header-left,
+    .qlslts-form .qf-header-right {
+        width: 100%;
+    }
+
+    .qlslts-form .qf-title { font-size: 14pt; }
+
+    .qlslts-form .qf-row {
+        display: block;
+    }
+
+    .qlslts-form .qf-row.qf-row--time {
+        display: flex;
+    }
+
+    .qlslts-form .qf-label { margin-bottom: 3px; }
+
+    .qlslts-form .qf-inp,
+    .qlslts-form .qf-sel {
+        width: 100%;
+        font-size: 15pt;
+        padding: 4px 6px;
+    }
+
+    .qlslts-form .qf-input-group {
+        flex-wrap: wrap;
+    }
+
+    .qlslts-form .qf-input-group .qf-btn-lookup,
+    .qlslts-form .qf-input-group .qf-btn-secondary {
+        flex: 1;
+        justify-content: center;
+        font-size: 12pt;
+        height: 34px;
+    }
+
+    .qlslts-form .qf-table { min-width: 380px; }
+    .qlslts-form .qf-table th,
+    .qlslts-form .qf-table td { font-size: 11pt; padding: 5px 6px; }
+
+    .qlslts-form .qf-sign-area {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .qlslts-form .qf-btn-save {
+        width: 100%;
+        font-size: 14pt;
+        padding: 14px;
+    }
+
+    .qlslts-form .qf-sign-name { width: 100%; }
+}
+
+/* =====================================================================
+   IN ẤN
+   ===================================================================== */
+@media print {
+    .qlslts-form {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .qlslts-form .qf-actions    { display: none !important; }
+    .qlslts-form .qf-btn-lookup { display: none !important; }
+    .qlslts-form .qf-btn-secondary { display: none !important; }
+    .qlslts-form .qf-vessel-info   { display: none !important; }
+    .qlslts-form .qf-error-banner  { display: none !important; }
+    .qlslts-form-modal             { display: none !important; }
+
+    .qlslts-form .qf-inp,
+    .qlslts-form .qf-sel,
+    .qlslts-form .qf-sign-name {
+        border: none !important;
+        border-bottom: 1px dotted #888 !important;
+        background: transparent !important;
+        color: #000 !important;
+    }
+
+    .qlslts-form .qf-section-title {
+        background: transparent !important;
+        border-left: 3px solid #000 !important;
+        color: #000 !important;
+    }
+
+    .qlslts-form .qf-table th {
+        background: #eee !important;
+        color: #000 !important;
+        border: 1px solid #000 !important;
+    }
+
+    .qlslts-form .qf-title { color: #000 !important; }
+    .qlslts-form .qf-unit-name { color: #000 !important; border-color: #000 !important; }
+
+    @page { margin: 15mm; size: A4; }
+}

@@ -1,0 +1,299 @@
+/* ========================================================================
+   FORM GSSL – CSS cho trang XEM Phiếu giám sát
+   Áp dụng trực tiếp lên .gssl vì template không có .qlslts-print
+   Không làm thay đổi chức năng nhập liệu (form dùng qlslts-autocomplete.css)
+   ======================================================================== */
+
+/* ------------------------------------------------------------------------
+   1. XEM PHIẾU TRÊN MÀN HÌNH (SCREEN)
+   ------------------------------------------------------------------------ */
+
+/* Ép chữ trong khung phiếu màu đen, giữ box-sizing ổn định */
+.gssl,
+.gssl * {
+    color: #000000 !important;
+    box-sizing: border-box;
+}
+
+/* Bảng thông tin (mục 1, 2...) dùng gssl-table */
+.gssl .gssl-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.gssl .gssl-table th,
+.gssl .gssl-table td {
+    border: 1px solid #000000;
+    padding: 6px 8px;
+    vertical-align: top;
+    background: #ffffff;
+}
+
+/* Bảng KẾT QUẢ GIÁM SÁT (mục 3) – class phieu-table */
+.gssl .phieu-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.gssl .phieu-table th,
+.gssl .phieu-table td {
+    border: 1px solid #000000;
+    padding: 6px 8px;
+    vertical-align: top;
+    background: #ffffff;
+}
+
+/* Xóa dots / gạch chân giả trong nội dung phiếu */
+.gssl .iuu-dots,
+.gssl .gssl-dots,
+.gssl .qlslts-dots,
+.gssl .print-dots,
+.gssl td span[class*="dots"],
+.gssl td u {
+    border: none !important;
+    border-bottom: none !important;
+    text-decoration: none !important;
+}
+
+/* Nếu dùng span.*dots để vẽ dấu chấm thì ẩn luôn */
+.gssl td span[class*="dots"] {
+    display: none !important;
+}
+
+/* ------------------------------------------------------------------------
+   2. IN PHIẾU (PRINT)
+   - BỎ khung mục 1,2 (gssl-table)
+   - GIỮ & ÉP khung mục 3 (phieu-table)
+   - KHÔNG scrollbar ngang
+   ------------------------------------------------------------------------ */
+@media print {
+
+    /* A4 full chiều ngang, không lề thừa */
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Container của theme không bó khung, không overflow */
+    body,
+    body > *,
+    .site,
+    .page,
+    .page-content,
+    .entry-content,
+    .elementor-section-wrap,
+    .elementor-section,
+    .elementor-container,
+    .elementor-row,
+    .elementor-column,
+    .elementor-widget-container {
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        position: static !important;
+        transform: none !important;
+    }
+
+    /* Khối phiếu giám sát chiếm trọn chiều ngang */
+    .qlslts-print,
+    .qlslts-print .gssl {
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow: visible !important;
+        border: none !important;
+    }
+
+    /* Bỏ overflow ở wrapper để không xuất hiện thanh trượt ngang */
+    .gssl .gssl-table-wrap,
+    .gssl .phieu-table-wrap,
+    .gssl .gssl-sec {
+        overflow: visible !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    /* ❌ BỎ KHUNG của các bảng thông tin (mục 1, 2...) */
+    .gssl .gssl-table,
+    .gssl .gssl-table th,
+    .gssl .gssl-table td {
+        border: none !important;
+    }
+
+    /* ✅ GIỮ & ÉP KHUNG CHO BẢNG "3. Kết quả giám sát" (phieu-table) */
+    .phieu-table {
+        width: 100% !important;
+        max-width: 100% !important;
+        table-layout: fixed !important;         /* Ngăn cột phình vỡ bảng */
+        border-collapse: collapse !important;
+        overflow: visible !important;
+    }
+
+    .phieu-table th,
+    .phieu-table td {
+        border: 1px solid #000000 !important;
+        padding: 4px 6px !important;
+        white-space: normal !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+    }
+
+    /* Chia lại tỷ lệ các cột:
+       1: TT       ~ 6%
+       2: Tên loài ~ 38%
+       3: SL khai báo ~ 18%
+       4: SL giám sát ~ 18%
+       5: Ghi chú ~ 20% */
+    .phieu-table th:nth-child(1),
+    .phieu-table td:nth-child(1) {
+        width: 6% !important;
+        text-align: center;
+    }
+
+    .phieu-table th:nth-child(2),
+    .phieu-table td:nth-child(2) {
+        width: 38% !important;
+    }
+
+    .phieu-table th:nth-child(3),
+    .phieu-table td:nth-child(3),
+    .phieu-table th:nth-child(4),
+    .phieu-table td:nth-child(4) {
+        width: 18% !important;
+        text-align: right;
+    }
+
+    .phieu-table th:nth-child(5),
+    .phieu-table td:nth-child(5) {
+        width: 20% !important;
+    }
+}
+/* =========================================================
+   BỔ SUNG VÀO form-gssl.css: CSS Responsive & Bố cục chung
+   (Áp dụng cho Phiếu GSSL)
+   ========================================================= */
+
+/* CSS mặc định cho Desktop và Tablet ngang */
+.gssl-row {
+    display: flex;
+    flex-wrap: wrap; 
+    margin-bottom: 8px;
+    align-items: baseline;
+}
+
+/* Các trường con trong gssl-row */
+.gssl-row > label, 
+.gssl-row > input, 
+.gssl-row > span,
+.gssl-row > .gssl-sodk-wrap { 
+    margin-right: 10px;
+    white-space: nowrap;
+}
+
+/* Bảng Sản lượng: Cuộn ngang */
+.gssl-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 15px;
+}
+.gssl-table {
+    min-width: 700px;
+}
+.gssl-table input[type="text"],
+.gssl-table input[type="number"] {
+    width: 100%; /* Đảm bảo input trong bảng full width */
+    box-sizing: border-box;
+}
+
+/* Nút hành động cuối form (Desktop) */
+.gssl-actions {
+    display: flex;
+    justify-content: flex-end; /* Căn phải */
+    gap: 10px;
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE (Màn hình < 768px)
+   ========================================================= */
+@media screen and (max-width: 768px) {
+    
+    /* 1. CHUYỂN BỐ CỤC 2 CỘT THÀNH 1 CỘT (Cho các nhóm gssl-row) */
+    .gssl-row {
+        display: block; /* Chuyển về layout khối (block) */
+    }
+
+    /* Đảm bảo mỗi nhãn (label) và input chiếm toàn bộ chiều rộng */
+    .gssl-row label, 
+    .gssl-row input[type="text"], 
+    .gssl-row input[type="number"],
+    .gssl-row input[type="date"],
+    .gssl-row select {
+        display: block;
+        width: 100%; /* Chiếm toàn bộ chiều rộng */
+        margin-right: 0;
+        box-sizing: border-box;
+    }
+    
+    /* Xử lý riêng cho input trong bảng */
+    .gssl-table input[type="text"],
+    .gssl-table input[type="number"] {
+        width: 100%;
+    }
+    
+    /* Căn chỉnh các nhãn */
+    .gssl-row label {
+        margin-bottom: 2px;
+        font-weight: bold;
+    }
+
+    /* 2. TỐI ƯU HÓA CÁC THÀNH PHẦN KHÁC */
+
+    /* Xử lý nhóm Số Đăng ký và nút Tra cứu (dùng flex column) */
+    .gssl-sodk-wrap {
+        display: flex;
+        flex-direction: column; /* xếp dọc */
+        width: 100%;
+    }
+    .gssl-sodk-wrap input {
+        margin-bottom: 5px;
+    }
+    .qlslts-mobile-lookup-btn {
+        width: 100%;
+        padding: 10px 0; /* Nút lớn, dễ bấm */
+    }
+
+    /* Xử lý các input thời gian (giờ/phút) sẽ nằm ngang */
+    .gssl-time input {
+        width: 45px; /* Giữ input nhỏ */
+        display: inline-block;
+    }
+    
+    /* Đảm bảo chữ ký cũng xuống dòng trên mobile */
+    .gssl-sign {
+        display: block !important;
+        text-align: center;
+    }
+    .gssl-sign .box {
+        width: 100% !important;
+        margin-bottom: 20px;
+    }
+    .gssl-sign-input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    
+    /* Nút hành động cuối form */
+    .gssl-actions button {
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+    .gssl-actions {
+        display: flex;
+        flex-direction: column;
+    }
+}

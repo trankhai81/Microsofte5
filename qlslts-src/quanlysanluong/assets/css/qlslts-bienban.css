@@ -1,0 +1,1072 @@
+/* =========================
+   BIÊN BẢN KIỂM TRA TÀU CÁ CẬP CẢNG
+   Chỉ áp dụng cho form có class .gssl-iuu-form
+   ========================= */
+/* ===== FORCED BLACK TEXT – KHÔNG ẢNH HƯỞNG TOÀN SITE ===== */
+
+.qlslts-print,
+.qlslts-print * {
+    color: #000 !important;
+}
+.gssl-iuu-form {
+  max-width: 1180px;
+  margin: 0 auto;
+  background: #fff;
+}
+
+
+@media print {
+    body * { visibility: hidden !important; }
+    .qlslts-print, .qlslts-print * { visibility: visible !important; }
+    .qlslts-print { position: absolute; inset: 0; width: 100%; background: #fff; }
+    header, footer, .site-header, .site-footer,
+    .elementor-location-header, .elementor-location-footer {
+        display: none !important;
+    }
+    .qlslts-print table { width: 100%; border-collapse: collapse; }
+    .qlslts-print .no-print { display: none !important; }
+    @page { margin: 15mm; }
+}
+
+/* Viền bảng */
+.qlslts-print table.gssl-table td,
+.qlslts-print table.gssl-table th {
+    border: 1px solid #000;
+}
+
+/* 🔥 BỎ TOÀN BỘ DẤU GẠCH CHẤM (DOTS) TRONG BIÊN BẢN IUU 🔥 */
+.qlslts-print span,
+.qlslts-print td span,
+.qlslts-print .gssl-first span,
+.qlslts-print .gssl-sec span {
+    border: none !important;
+    border-bottom: none !important;
+    text-decoration: none !important;
+}
+
+/* Nếu còn dùng class iuu-dots thì ẩn luôn cho chắc */
+.qlslts-print .iuu-dots,
+.qlslts-print span.iuu-dots {
+    display: none !important;
+}
+
+
+@media print {
+    body * { visibility: hidden !important; }
+    .qlslts-print, .qlslts-print * { visibility: visible !important; }
+    .qlslts-print { position: absolute; inset: 0; width: 100%; background: #fff; }
+    header, footer, .site-header, .site-footer,
+    .elementor-location-header, .elementor-location-footer {
+        display: none !important;
+    }
+    .qlslts-print table { width: 100%; border-collapse: collapse; }
+    .qlslts-print .no-print { display: none !important; }
+    @page { margin: 15mm; }
+}
+
+/* Giữ viền cho bảng sản lượng (mục 4) */
+.qlslts-print table.gssl-table td,
+.qlslts-print table.gssl-table th {
+    border: 1px solid #000;
+}
+
+/* Bỏ dots / gạch chân trên span (đã thêm trước) */
+.qlslts-print span,
+.qlslts-print td span,
+.qlslts-print .gssl-first span,
+.qlslts-print .gssl-sec span {
+    border: none !important;
+    border-bottom: none !important;
+    text-decoration: none !important;
+}
+.qlslts-print .iuu-dots,
+.qlslts-print span.iuu-dots {
+    display: none !important;
+}
+
+/* 🔥 BỎ TẤT CẢ ĐƯỜNG KẺ DƯỚI Ở CÁC BẢNG THÔNG TIN (1,2,3,5...) 🔥 */
+.qlslts-print table:not(.gssl-table) td,
+.qlslts-print table:not(.gssl-table) th {
+    border: none !important;
+}
+
+/* header */
+.gssl-iuu-form .gssl-top {
+  text-align: center;
+  margin-bottom: 8px;
+}
+.gssl-iuu-form .gssl-title {
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* dòng Số: */
+.gssl-iuu-form .gssl-iuu-no {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.gssl-iuu-form .gssl-iuu-no label {
+  min-width: 38px;
+  font-weight: 500;
+}
+.gssl-iuu-form .gssl-iuu-no input {
+  max-width: 180px;
+}
+
+/* mỗi mục (1., 2., 3., 4., 5.) */
+.gssl-iuu-form .iuu-sec {
+  margin-bottom: 14px;
+}
+.gssl-iuu-form .iuu-title-line {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* ------------- KHUNG CĂN LỀ CHÍNH ------------- */
+/* 2 cột: label + input */
+.gssl-iuu-form .iuu-row-2 {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+/* 4 cột: label + input + label + input */
+.gssl-iuu-form .iuu-row-4 {
+  display: grid;
+  grid-template-columns: 150px 1fr 150px 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+/* input trong form IUU luôn full trong ô của nó */
+.gssl-iuu-form .iuu-row-2 input,
+.gssl-iuu-form .iuu-row-4 input,
+.gssl-iuu-form .iuu-row-2 textarea,
+.gssl-iuu-form .iuu-row-4 textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* nhóm thời gian trong mục 1 */
+.gssl-iuu-form .iuu-time-group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* nhóm số đăng ký + nút tra cứu (mục 2) */
+.gssl-iuu-form .iuu-sodk-wrap {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.gssl-iuu-form .iuu-sodk-wrap input {
+  flex: 1;
+}
+/* nút tra cứu: mặc định ẩn desktop để không đụng đến nút tra cứu cũ */
+.gssl-iuu-form .qlslts-mobile-lookup-btn {
+  display: none;
+}
+
+/* ------------- 3. KIỂM TRA HỒ SƠ ------------- */
+/* yêu cầu của bạn: ô – chữ – ô – chữ trên 1 dòng */
+.gssl-iuu-form .iuu-row-check {
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.gssl-iuu-form .iuu-row-check .iuu-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.gssl-iuu-form .iuu-row-check label {
+  font-weight: 500;
+  margin: 0;
+}
+
+/* ------------- BẢNG SẢN LƯỢNG ------------- */
+.gssl-iuu-form .gssl-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.gssl-iuu-form .gssl-table-inner {
+  min-width: 620px;
+}
+.gssl-iuu-form #gssl-grid-iuu thead th {
+  white-space: nowrap;
+}
+.gssl-iuu-form #gssl-grid-iuu input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ------------- CHỮ KÝ ------------- */
+.gssl-iuu-form .gssl-sign {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.gssl-iuu-form .gssl-sign .box {
+  text-align: center;
+}
+.gssl-iuu-form .gssl-sign-input {
+  width: 100%;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ------------- POPUP DÙNG CHUNG ------------- */
+.gssl-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+}
+.gssl-popup-box {
+  background: #fff;
+  max-width: 520px;
+  width: 92%;
+  padding: 18px 20px 16px;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.15);
+  text-align: center;
+}
+.gssl-popup-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* =========================
+   MOBILE
+   ========================= */
+@media (max-width: 1024px) {
+  .gssl-iuu-form .iuu-row-4 {
+    grid-template-columns: 150px 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .gssl-iuu-form {
+    margin: 8px;
+  }
+
+  /* tất cả hàng về 1 cột cho dễ nhập */
+  .gssl-iuu-form .iuu-row-2,
+  .gssl-iuu-form .iuu-row-4 {
+    display: block;
+  }
+  .gssl-iuu-form .iuu-row-2 label,
+  .gssl-iuu-form .iuu-row-4 label {
+    display: block;
+    margin-bottom: 4px;
+  }
+  .gssl-iuu-form .iuu-row-2 input,
+  .gssl-iuu-form .iuu-row-4 input,
+  .gssl-iuu-form .iuu-row-2 textarea,
+  .gssl-iuu-form .iuu-row-4 textarea {
+    width: 100%;
+  }
+
+  /* thời gian xếp dọc */
+  .gssl-iuu-form .iuu-time-group {
+    display: block;
+  }
+  .gssl-iuu-form .iuu-time-group input,
+  .gssl-iuu-form .iuu-time-group span {
+    display: inline-block;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+
+  /* hiện nút tra cứu trên mobile để không ảnh hưởng nút tra cứu cũ */
+  .gssl-iuu-form .iuu-sodk-wrap .qlslts-mobile-lookup-btn {
+    display: inline-flex;
+    background: #0d6efd;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  /* 2 checkbox hồ sơ xuống dọc cho đỡ chật */
+  .gssl-iuu-form .iuu-row-check {
+    grid-template-columns: 1fr;
+  }
+  .gssl-iuu-form .iuu-row-check .iuu-check {
+    white-space: normal;
+  }
+
+  /* chữ ký 1 cột */
+  .gssl-iuu-form .gssl-sign {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== THỜI GIAN: luôn nằm 1 hàng trên desktop ===== */
+form.gssl-iuu-form .iuu-row-time {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+form.gssl-iuu-form .iuu-row-time .iuu-time-group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+/* mobile thì mới cho xuống dọc */
+@media (max-width: 768px) {
+  form.gssl-iuu-form .iuu-row-time {
+    display: block;
+  }
+  form.gssl-iuu-form .iuu-row-time .iuu-time-group {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+/* === Mục 5: Kết luận kiểm tra (IUU) === */
+.print-kl-row {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 2px 0;
+  border: none !important;      /* ✅ bỏ border dưới từng dòng */
+}
+
+.print-kl-row .label,
+.print-kl-row .val {
+  border: none !important;      /* ✅ bỏ đường kẻ ẩn nếu có */
+  background: none;
+}
+
+.sec-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+
+/* ===== Kiểu dáng chung, bám theo print-phieu-giam-sat-san-luong.php ===== */
+.gssl-print-wrap { font-family: Arial, Helvetica, sans-serif; color:#000; font-size:14px; line-height:1.5; }
+.gssl-print-actions { margin: 10px 0 20px; }
+.gssl-print-actions .button { display:inline-block; padding:8px 14px; border:1px solid #ccc; background:#fff; cursor:pointer; text-decoration:none; }
+@media print {
+  .gssl-print-actions { display:none !important; }
+  .gssl-card { box-shadow:none !important; border:none !important; }
+}
+.gssl-card { background:#fff; border:1px solid #e5e5e5; border-radius:6px; padding:18px; box-shadow:0 1px 2px rgba(0,0,0,0.04); }
+.gssl-top { text-align:center; margin-bottom:10px; font-size:13px; }
+.gssl-top .uline { border-bottom:1px solid #000; padding-bottom:2px; display:inline-block; }
+.gssl-title { text-align:center; font-weight:bold; font-size:18px; margin:8px 0 12px; text-transform:uppercase; }
+.gssl-meta { display:flex; justify-content:space-between; gap:12px; margin-bottom:10px; }
+.gssl-meta .field { display:flex; align-items:center; gap:6px; }
+.gssl-meta .field label { font-weight:600; white-space:nowrap; }
+.gssl-section { margin-top:12px; }
+.gssl-section .sec-title { font-weight:bold; margin-bottom:8px; }
+.gssl-grid { display:grid; grid-template-columns: 170px 1fr 170px 1fr; gap:8px 12px; }
+.gssl-grid label { font-weight:600; }
+.gssl-grid .span-4 { grid-column: 1 / span 4; }
+.gssl-table-wrap { margin-top:8px; }
+.gssl-table { width:100%; border-collapse:collapse; }
+.gssl-table th, .gssl-table td { border:1px solid #000; padding:6px 8px; vertical-align:top; }
+.gssl-table th { text-align:center; }
+.gssl-table tfoot td { font-weight:600; }
+.gssl-sign { display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-top:16px; text-align:center; }
+.gssl-sign small { display:block; font-style:italic; color:#333; }
+/* Nhấn mạnh cỡ chữ một vài chỗ */
+.gssl-small { font-size:13px; color:#222; }
+.gssl-bold { font-weight:600; }
+
+/*Kết luận kiểm tra tại form biên bản iuu ở frontendt */
+  .iuu-ketluan{margin-top:16px}
+  .iuu-ketluan h4{margin:0 0 8px;font-weight:600}
+  .iuu-kl-row{display:flex;align-items:center;gap:8px;margin:8px 0}
+  .iuu-kl-row .label{white-space:nowrap}
+  .iuu-kl-input{
+    flex:1; border:none; border-bottom:1px dotted #999;
+    padding:4px 2px; outline:none; background:transparent;
+  }
+  .iuu-kl-input:focus{border-bottom-color:#333}
+  .iuu-kl-pt{width:90px;text-align:right}
+  .iuu-dots{
+    flex:1; border-bottom:1px dotted #999; height:1.4em;
+  }
+/* Lớp nền tối + căn giữa popup XEM/IN Biên bản IUU */
+#gssl-saved-modal.gssl-modal {
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;              /* để JS chỉ cần bật tắt display */
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* Hộp nội dung popup */
+#gssl-saved-modal .gssl-modal-box {
+  background: #ffffff;
+  padding: 24px 32px;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  min-width: 280px;
+}
+
+@media print, screen {
+  /* Thu nhỏ chữ + dòng trong toàn bộ biên bản IUU */
+  .qlslts-print-iuu .gssl {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  /* Giảm khoảng cách giữa các mục 1,2,3,4,5 */
+  .qlslts-print-iuu .gssl-sec {
+    margin-top: 4px !important;
+    margin-bottom: 4px !important;
+  }
+
+  /* Giảm khoảng cách giữa các dòng trong từng mục */
+  .qlslts-print-iuu table td {
+    padding-top: 1px !important;
+    padding-bottom: 1px !important;
+  }
+
+  /* Tiêu đề từng mục sát nội dung hơn */
+  .qlslts-print-iuu .gssl-h {
+    margin-bottom: 2px !important;
+  }
+}
+@media print, screen {
+  .qlslts-print-iuu .gssl {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .qlslts-print-iuu .gssl-sec {
+    margin-top: 4px !important;
+    margin-bottom: 4px !important;
+  }
+  .qlslts-print-iuu table td {
+    padding-top: 1px !important;
+    padding-bottom: 1px !important;
+  }
+  .qlslts-print-iuu .gssl-h {
+    margin-bottom: 2px !important;
+  }
+}
+/* ==== Tooltip cho Biên bản IUU ==== */
+.tooltip-wrap {
+  position: relative;
+  cursor: pointer;
+}
+
+.tooltip-wrap .tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  position: absolute;
+  top: 120%;
+  left: 0;
+  z-index: 9999;
+
+  background: #fff;
+  border: 1px solid #f00;
+  padding: 8px 12px;
+  border-radius: 4px;
+  width: max-content;
+  max-width: 260px;
+
+  color: #d00;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.3;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Khi rê chuột vào label thì hiện tooltip */
+.tooltip-wrap:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+/* ==== Tooltip ==== */
+.tooltip-wrap {
+  position: relative;
+  cursor: pointer;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  position: absolute;
+  top: 120%;
+  left: 0;
+  z-index: 9999;
+
+  background: #fff;
+  border: 1px solid #f00;
+  padding: 8px 12px;
+  border-radius: 4px;
+  width: max-content;
+  max-width: 260px;
+
+  color: #d00;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.3;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Hover trên desktop */
+.tooltip-wrap:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Mobile: khi có class .show-tooltip thì luôn hiển thị */
+.tooltip-wrap.show-tooltip .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+/* ==== HỘP THÔNG BÁO ĐĂNG NHẬP – DÙNG CHUNG ==== */
+
+.gssl-error,
+.qlslts-login-box {
+    margin: 15px 0;
+    padding: 12px 16px;
+    border: 1px solid #d63638;
+    background: #fff5f5;
+    color: #b32d2e !important;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.qlslts-login-box p {
+    margin: 4px 0;
+}
+
+.qlslts-login-btn {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 6px 14px;
+    border-radius: 4px;
+    text-decoration: none !important;
+    background: #2271b1;
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+.qlslts-login-btn:hover {
+    background: #135e96;
+}
+
+/* ===============================
+   BIÊN BẢN KIỂM TRA TÀU CÁ RỜI CẢNG
+   =============================== */
+
+/* Header trên cùng */
+.bb-rc-top {
+    margin-bottom: 10px;
+}
+
+.bb-rc-mau-so {
+    text-align: right;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.bb-rc-header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.bb-rc-header .bb-rc-qh {
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.bb-rc-header .bb-rc-dtn {
+    font-style: italic;
+    margin-bottom: 8px;
+}
+
+.bb-rc-header .bb-rc-title {
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.bb-rc-header .bb-rc-so {
+    margin-bottom: 8px;
+}
+
+.bb-rc-info {
+    margin-bottom: 8px;
+}
+
+/* Hàng 2. Kiểm tra tàu cá hiển thị trên một dòng */
+.bb-rc-row-kiemtra-tau {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.bb-rc-row-kiemtra-tau .bb-rc-strong {
+    font-weight: 600;
+}
+
+.bb-rc-inline-label,
+.bb-rc-inline-sep {
+    font-weight: 400;
+}
+
+.bb-rc-row-kiemtra-tau input[type="text"] {
+    max-width: 220px;
+}
+
+.bb-rc-inline-btn {
+    margin-left: 6px;
+    white-space: nowrap;
+}
+
+/* 4.3. Số lượng thuyền viên tàu cá */
+.bb-rc-row-43 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.bb-rc-43-label {
+    white-space: nowrap;
+}
+
+.bb-rc-row-43 select {
+    max-width: 200px;
+    display: inline-block;
+}
+
+.bb-rc-43-unit {
+    white-space: nowrap;
+}
+
+/* 6. Kết luận kiểm tra */
+.bb-rc-ket-luan-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.bb-rc-ket-luan-row .gssl-h {
+    margin: 0;
+}
+
+.bb-rc-ket-luan-row select {
+    max-width: 320px;
+}
+
+/* 7. Chữ ký hai cột */
+.gssl-signature-wrapper {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    gap: 40px;
+}
+
+.gssl-sign-col {
+    width: 48%;
+    text-align: center;
+}
+
+.gssl-sign-title {
+    font-weight: 600;
+}
+
+.gssl-sign-sub {
+    font-style: italic;
+    margin-bottom: 40px;
+}
+
+.gssl-sign-select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+
+/* ====================================================================== */
+/* 1. BASE + DESKTOP + A4 (ỔN ĐỊNH – IN ẤN)                               */
+/* ====================================================================== */
+
+body {
+    background: #505050;
+    margin: 0;
+    padding: 20px 0;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 13pt;
+}
+
+.paper-wrapper {
+    max-width: 21cm;
+    margin: 0 auto;
+    background: #fff;
+    padding: 1.5cm 2cm;
+    border: 2px solid #000;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    line-height: 1.4;
+    color: #000;
+    box-sizing: border-box;
+}
+
+/* Header */
+.header-quoc-hieu {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+.header-quoc-hieu .top-line {
+    font-size: 13pt;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+.header-quoc-hieu .sub-line {
+    font-size: 14pt;
+    border-bottom: 1px solid #000;
+    display: inline-block;
+    padding-bottom: 3px;
+}
+
+.form-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 16pt;
+    margin: 15px 0 5px;
+    text-transform: uppercase;
+}
+.form-number {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+/* Layout */
+.row-line {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+.label {
+    white-space: nowrap;
+    font-weight: bold;
+    margin-right: 5px;
+}
+.label-normal {
+    white-space: nowrap;
+    font-weight: normal;
+    margin-right: 5px;
+}
+
+/* Inputs */
+.inp-dot {
+    flex: 1;
+    border: none;
+    border-bottom: 1px dotted #000;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: bold;
+    padding: 0 5px;
+    outline: none;
+    background: transparent;
+    min-width: 50px;
+}
+.inp-dot:focus {
+    border-bottom: 1px solid #0073aa;
+    background: #f0f8ff;
+}
+.inp-center { text-align: center; }
+
+.inp-table {
+    width: 100%;
+    border: none;
+    text-align: right;
+    outline: none;
+    font-family: inherit;
+    font-size: inherit;
+    background: transparent;
+}
+.inp-table:focus {
+    background: #e6f7ff;
+    font-weight: bold;
+}
+
+/* Tables (chung) */
+.std-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5px 0 10px;
+    border: 1px solid #000;
+}
+.std-table th,
+.std-table td {
+    border: 1px solid #000;
+    padding: 4px 5px;
+    vertical-align: middle;
+}
+.std-table th {
+    font-weight: bold;
+    text-align: center;
+    background: #fff;
+    white-space: nowrap;
+}
+.std-table td.center { text-align: center; }
+.std-table td.bold { font-weight: bold; }
+
+/* Errors */
+.row-error { background: #fff5f5 !important; }
+.cell-error { position: relative; }
+.cell-error input {
+    color: #d63638 !important;
+    font-weight: bold;
+    border-bottom: 2px solid #d63638 !important;
+}
+.cell-error:hover::after {
+    content: attr(data-error);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #d63638;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 99;
+}
+.input-required-error {
+    border-bottom: 2px solid #d63638 !important;
+    background: #ffe6e6 !important;
+    color: #d63638 !important;
+}
+
+.validation-message {
+    display: none;
+    font-size: 9pt;
+    color: #d63638;
+    font-weight: bold;
+    position: absolute;
+    bottom: -15px;
+    left: 5px;
+}
+.input-required-error + .validation-message {
+    display: block;
+}
+
+/* Buttons */
+.btn-save {
+    background: #2271b1;
+    color: #fff;
+    border: none;
+    padding: 12px 35px;
+    font-size: 14pt;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.btn-disabled-style {
+    background: #ccc !important;
+    cursor: not-allowed !important;
+    opacity: .6;
+}
+
+/* ====================================================================== */
+/* 2. PHẦN 4 – BẢNG SẢN LƯỢNG (DESKTOP/A4 – TABLE THUẦN)                  */
+/* ====================================================================== */
+
+.table-wrapper {
+    margin-bottom: 15px;
+}
+
+#gssl-grid-iuu {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+#gssl-grid-iuu th:nth-child(1),
+#gssl-grid-iuu td:nth-child(1) { width: 60px; }
+
+#gssl-grid-iuu th:nth-child(2),
+#gssl-grid-iuu td:nth-child(2) { width: 260px; }
+
+#gssl-grid-iuu th:nth-child(3),
+#gssl-grid-iuu td:nth-child(3),
+#gssl-grid-iuu th:nth-child(4),
+#gssl-grid-iuu td:nth-child(4) { width: 180px; }
+
+/* ====================================================================== */
+/* 3. MOBILE – CHUNG (MỤC 1–2–3–5)                                        */
+/* ====================================================================== */
+
+@media (max-width: 768px) {
+
+    body { font-size: 11pt; }
+
+    .paper-wrapper {
+        padding: 15px;
+        width: 100%;
+        border: none;
+    }
+
+    .row-line {
+        display: block;
+    }
+
+    .inp-dot {
+        width: 100%;
+        margin-top: 3px;
+    }
+
+    /* Các bảng KHÔNG PHẢI phần 4 */
+    .std-table[style*="border:none"] tr,
+    .std-table[style*="border:none"] td {
+        display: block;
+        width: 100% !important;
+        border: none !important;
+        padding: 5px 0 !important;
+    }
+}
+
+/* ====================================================================== */
+/* 4. MOBILE – PHẦN 4 (FINAL – TABLE + SCROLL)                            */
+/* ====================================================================== */
+
+@media (max-width: 768px) {
+
+    .table-wrapper {
+        overflow-x: auto;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        max-height: 70vh;
+        border: 1px solid #000;
+    }
+
+    #gssl-grid-iuu {
+        min-width: 720px;
+        table-layout: fixed;
+        background: #fff;
+    }
+
+    #gssl-grid-iuu thead,
+    #gssl-grid-iuu tbody,
+    #gssl-grid-iuu tfoot,
+    #gssl-grid-iuu tr {
+        display: table-row-group;
+    }
+
+    #gssl-grid-iuu th,
+    #gssl-grid-iuu td {
+        display: table-cell;
+        white-space: nowrap;
+    }
+
+    #gssl-grid-iuu input.inp-table {
+        min-width: 90px;
+    }
+}
+
+/* Trong tệp /assets/css/qlslts-bienban.css (Mục 1. CSS CHUNG) */
+
+/* Input Wrapper & Groups */
+.smart-input-group { 
+    display: flex; /* Bật Flexbox để các thành phần nằm ngang */
+    align-items: center; /* Căn giữa theo chiều dọc */
+    flex: 1; /* Cho phép nó chiếm hết không gian còn lại trong .row-line */
+    gap: 10px; /* Khoảng cách giữa Input và nút */
+}
+.input-wrapper { 
+    position: relative; 
+    flex: 1; 
+    display: flex; 
+    align-items: center; 
+}
+/* Thêm margin-bottom: 10px cho nút trên Mobile để tách biệt dòng */
+@media (max-width: 768px) {
+    .btn-gssl-action {
+        /* ... các quy tắc khác ... */
+        margin-bottom: 10px; /* Đã đề xuất ở câu trả lời trước */
+    }
+}
+/* Trong tệp /assets/css/qlslts-bienban.css (Mục 1. CSS CHUNG) */
+
+/* Input Wrapper & Groups (Thêm/Sửa theo yêu cầu cũ) */
+.smart-input-group { 
+    display: flex; 
+    align-items: center; 
+    flex: 1; 
+    gap: 10px; 
+}
+.input-wrapper { 
+    position: relative; 
+    flex: 1; 
+    display: flex; 
+    align-items: center; 
+}
+/* Các thành phần phụ cho phần Kết luận (Mục 5) */
+.conclusion-row { 
+    display: flex; /* Bật Flexbox */
+    align-items: center; /* CĂN GIỮA DỌC */
+    margin-bottom: 8px; 
+    width: 100%; 
+}
+.conclusion-bullet { 
+    margin-right: 10px; 
+    font-weight: normal; 
+    white-space: nowrap; 
+    /* THAY ĐỔI: Đảm bảo nó không chiếm hết 1 dòng. */
+    /* Nếu bạn muốn gạch ngang to hơn, bạn có thể tăng font-size/padding */
+    font-size: inherit; /* Hoặc 13pt nếu không kế thừa được */
+    line-height: 1.4;
+    
+}
+/* Cần đảm bảo các thành phần Select/Input bên trong cũng căn chỉnh đúng */
+.select-conclusion, .input-locked-result {
+    flex: 1;
+    /* ... các thuộc tính khác ... */
+    min-height: 1.4em; /* Đảm bảo chiều cao tối thiểu */
+    height: auto; /* Quan trọng để flexbox tính toán */
+}
+.action-bar { 
+    margin-top: 30px; 
+    text-align: center; /* THÊM/CẬP NHẬT DÒNG NÀY */
+}
